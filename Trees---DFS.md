@@ -105,6 +105,9 @@ void inOrderTraversal(Node root) {
 }
 ```
 ### Using stacks
+* This algorithm is similar to the PostOrder processing with stacks. 
+* We insert the left elements for as long as possible, then we process the top of stack and enqueue the left elements starting from the right child of the just processed node.
+```java
 void inOrderTraversal(Node root) {
   Stack<Node> stack = new StackImpl();
   // If the root is null, the stack becomes empty so we do not
