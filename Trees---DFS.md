@@ -93,6 +93,41 @@ void postOrderTraversal(Node root) {
 }  
 
 ```
+## In Order traversal
+### Using recursion
+```java
+void inOrderTraversal(Node root) {
+  if (root == null)
+    return;
+  inOrderTraversal(root.left());
+  root.visit();
+  inOrderTraversal(root.right());
+}
+```
+### Using stacks
+void inOrderTraversal(Node root) {
+  Stack<Node> stack = new StackImpl();
+  // If the root is null, the stack becomes empty so we do not
+  // have to do explicit null check at the beginning.
+  insertLeftNodes(root);
+
+  while(stack.size() != 0) {
+    // TOS is the inorder successor since I cannot go left anymore meaning I have processed
+    // the left child already.
+    stack.peek().visit();
+    insertLeftNodes(stack.pop().right(), stack);
+  }
+}
+
+// Insert nodes into the stack going left from the root.
+// If the root is null no elements are pushed.
+void insertLeftNodes(Node root, Stack<Node> stack) {
+  for (Node current = root; current != null; current = root.left())
+    stack.push(current);
+}
+```
+
+
 
 
 
