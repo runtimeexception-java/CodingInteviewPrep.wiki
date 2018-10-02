@@ -66,7 +66,7 @@ void recreateFromPostOrderTraversal(List<Integer> postOrderList) {
     }
     
     Node<Integer> tos;
-    for (tos = stack.pop(); stack.size() != 0 && stack.peek().value() < current.value(); tos = stack.pop()) { }
+    for (tos = stack.pop(); stack.size() != 0 && stack.peek().value() >= current.value(); tos = stack.pop()) { }
     tos.setLeft(current);
     stack.push(current);
   }
