@@ -13,6 +13,7 @@
 * The hasCycle() can be called multiple times but it is not thread safe.
 * The thread unsafe feature is only during the first creation part. The rest of the time once
 * The answer has been computed, this class just returns the stored value;
+**/
 class CycleFinder {
   enum Status { VISITED, VISITING, UNVISITED };
   private final Map<Node, Status> statusMap = new Map<Node, Status>();
