@@ -60,7 +60,8 @@ class CycleFinder {
     if (wasComputed) 
       return hasCycle;
     
-    Stack<Node> stack = new Stack<Node>();
+    // If the graph has multiple connected components, iterate till we have traversed
+    // all the components.
     while(visited.size() != graph.nodes().size()) {
       // Find an element which has not been visited
       for (Node start : graph.nodes()) {
