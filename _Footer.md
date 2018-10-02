@@ -14,3 +14,4 @@ interface UnionFind<T> {
 // for each node
 //   for each outgoing edge
 //     if (union(node, child).wasMerged()) return true;
+```
