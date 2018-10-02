@@ -14,10 +14,8 @@ Node<Integer> recreateFromPreOrder(Collection<Integer> preOrderList) {
     // The first node is the root node
     if (root == null) {
       root = currentNode;
-    }
-
-    if (stack.size() == 0) {
-      stack.push(currentNode);
+      // This is the only time that the stack is empty
+      stack.push(root);
       continue;
     }
     
