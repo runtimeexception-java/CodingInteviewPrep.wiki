@@ -31,9 +31,12 @@ Node<Integer> recreateFromPreOrder(Collection<Integer> preOrderList) {
 
     Node tos = stack.pop();
     for (; stack.size()!=0 && stack.peek().value() < current; tos = stack.pop()) { }
-    // At this point either the stack is empty or the stack has the configuration that top of stack >= current & tos < current.
-    // In the latter case, we need to set the current node as the right child of the tos, and add the current node as top of stack. 
-    // In the former case, we have run out of elements which can be greater than this current element. Hence this current element is the right child of the last element removed from the stack.
+    // At this point either the stack is empty or the stack has the configuration that 
+    // top of stack >= current & tos < current.
+    // In the latter case, we need to set the current node as the right child of the tos, 
+    // and add the current node as top of stack. 
+    // In the former case, we have run out of elements which can be greater than this current element. 
+    // Hence this current element is the right child of the last element removed from the stack.
     tos.setRight(currentNode);
     stack.push(currentNode);
   }
