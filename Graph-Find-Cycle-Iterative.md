@@ -41,17 +41,17 @@ class CycleFinder {
 
   private boolean dfs(Node node) {
     Status status = getStatus(node);
-    if(status.equals(VISITING))
-      return true;
-    else if (status.equals(VISITED))
-      return false;
-    else {
-      setVisiting(node);
-      for (Node child : graph.edgesFrom(node)) {
-        dfs(child);
-      }
-      
-      setVisited(node);
+    switch(status) {
+      case Status.VISITING : return true;
+      case Status.VISITED : return false;
+      case Status.UNVISITED : 
+          setVisiting(node);
+          for (Node child : graph.edgesFrom(node)) { 
+            if (dfs(child))
+              return true;
+          }
+          setVisited(node);
+          return false;
     }
   }
 
