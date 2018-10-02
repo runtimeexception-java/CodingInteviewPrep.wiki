@@ -70,13 +70,13 @@ class CycleFinder {
         if (dfs(start)) {
           wasComputed = true;
           hasCycle = true;
-          return;
+          return true;
         }
       }
     }
    
     wasComputed = true;
-    hasCycle = true;
-    return true;
+    hasCycle = false;
+    return false;
 }
 ```
