@@ -9,7 +9,6 @@ Node<Integer> recreateFromPreOrder(Collection<Integer> preOrderList) {
 
   Stack<Integer> stack = new Stack();
   Node<Integer> root;
-  boolean first = true;
   for (Integer current : preOrderList) {
     Node<Integer> currentNode = new Node(current);
     // The first node is the root node
@@ -32,16 +31,16 @@ Node<Integer> recreateFromPreOrder(Collection<Integer> preOrderList) {
 
     Node tos = stack.pop();
     for (; stack.size()!=0 && stack.peek().value() < current; tos = stack.pop()) { }
-    if (stack.size() == 0) {
-      stack.push(currentNode);
-    }
-    // We have found a situation where top of stack >= current && tos < current.
-    else {
-      tos.setRight(currentNode);
-      stack.push(currentNode);
-    }
+    // At this point either the stack is empty or the stack has the configuration that top of stack >= current & tos < current.
+    // In the latter case, we need to set the current node as the right child of the tos, and add the current node as top of stack. 
+    // In the former case, we have run out of elements which can be greater than this current element. Hence this current element is the right child of the last element removed from the stack.
+    tos.setRight(currentNode);
+    stack.push(currentNode);
   }
   
   return root;
 }
 ``` 
+
+# Recreate a BST from a PostOrder Traversal
+In this situation the above problem solving technique can be applied. We can traverse the tree from the last element to the first element. The last element is the root element. However, in this case instead of 
