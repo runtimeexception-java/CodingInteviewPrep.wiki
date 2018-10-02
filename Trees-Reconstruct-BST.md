@@ -44,4 +44,33 @@ Node<Integer> recreateFromPreOrder(Collection<Integer> preOrderList) {
 ``` 
 
 # Recreate a BST from a PostOrder Traversal
-In this situation the above problem solving technique can be applied. We can traverse the tree from the last element to the first element. The last element is the root element. However, in this case instead of 
+In this situation the above problem solving technique can be applied. We can traverse the tree from the last element to the first element. The last element is the root element, and as long as we see that the next element (traversing from end to betginning), is greater than the tos, we can insert this element as the right child of the tos. When we see that the next element is not greater than the tos, we try to find a pair of elements in the stack such that poppedElement > currentElement > tos. In this case we set the currrentElement as the left child of the poppedElement, and push the currentElement into the stack. If we could not find such an element or the stack became empty. Then the currentElement has to be the last poppedElement's left child.
+```java
+void recreateFromPostOrderTraversal(List<Integer> postOrderList) {
+  if (postOrderList == null || postOrderList.size() == 0)
+    return null;
+  Stack<Node<Integer>> stack = new Stack();
+  Node<Integer> root;
+  for (int i = postOrderList.size() - 1; i >= 0; i--) {
+    Node<Integer> current = new Node(postOrderList.get(i));
+    if (root == null) {
+        root = current;
+        stack.push(root);
+        continue;
+    }
+    
+    if (stack.peek().value() <= current.value()) {
+      stack.peek().setRight(current);
+      stack.push(current);
+      continue;
+    }
+    
+    Node<Integer> tos;
+    for (tos = stack.pop(); stack.size() != 0 && stack.peek().value() < current.value(); tos = stack.pop()) { }
+    tos.setLeft(current);
+    stack.push(current);
+  }
+  
+  return root;
+}
+```
