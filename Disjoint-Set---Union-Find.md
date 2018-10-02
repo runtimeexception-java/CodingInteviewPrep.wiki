@@ -19,6 +19,7 @@ interface DisjointSet<T> {
 
 class DisjointSetImpl<T> implements DisjointSet<T> {
   Map<Node<T>, Node<T>> nodeMap = new HashMap<Node<T>, Node<T>>();
+
   Node<T> find(Node<T> element) {
     if (!nodeMap.containsKey(element))
       nodeMap.put(element, element);
