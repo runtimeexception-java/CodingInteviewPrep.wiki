@@ -32,8 +32,8 @@ void postOrderTraversal(Node root) {
   if (root == null)
     return;
   postOrderTraversal(root.left());
-  root.visit();
   postOrderTraversal(root.right());
+  root.visit();
 }
 ```
 ### Using stacks
