@@ -1,8 +1,27 @@
 Longest common subsequence (LCS) between 2 arrays a, b, and index i, j is defined as 
+<p>
+<code>
 LCS(i,j) => the longest common subsequence between a and b up to and including elements at the ith and jth position.
+</code>
+</p>
+
+
+<p>
+<code>
 LCS(i,j) = LCS(i-1, j-1) + 1; if a[i] == b[j]
+</code>
+</p>
+
+<p>
+<code>
          = max(LCS(i-1, j), LCS(i, j-1)) otherwise
+</code>
+</p>
+<p>
+<code>
          = 0 if i == -1 or j == -1
+</code>
+</p>
 
 ```java
 @Getters
